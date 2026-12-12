@@ -45,3 +45,6 @@ storage/thumbnails/*
 .DS_Store
 Thumbs.db
 *.sw?
+
+# macos
+*._
