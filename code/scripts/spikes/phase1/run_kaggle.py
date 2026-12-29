@@ -11,6 +11,7 @@ import json
 import re
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -38,10 +39,8 @@ def owner() -> str:
 
 
 def folder(name: str) -> Path:
-    path = DATA / "push" / name
-    shutil.rmtree(path, ignore_errors=True)
-    path.mkdir(parents=True)
-    return path
+    """On the internal disk, because macOS adds ._ files on exFAT drives."""
+    return Path(tempfile.mkdtemp(prefix=f"phase1-{name}-"))
 
 
 def upload_batch(user: str) -> None:
