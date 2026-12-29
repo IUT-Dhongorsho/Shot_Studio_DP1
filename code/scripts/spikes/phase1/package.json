@@ -1,0 +1,11 @@
+{
+  "name": "phase1-grey-clips",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "clips": "bun grey/render.ts"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  }
+}

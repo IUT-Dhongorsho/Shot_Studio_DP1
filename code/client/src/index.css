@@ -1,0 +1,14 @@
+/* Colours from DESIGN.md, section 3.1. Tailwind takes these over when Phase 3 starts. */
+body {
+  margin: 0;
+  padding: 28px;
+  background: #f3f4f4;
+  color: #17191a;
+  font: 15px system-ui, sans-serif;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 500;
+}

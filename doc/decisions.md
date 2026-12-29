@@ -1,0 +1,52 @@
+# Decisions and checked facts
+
+## Decisions, 29 December 2026
+
+| Topic | Decision |
+| --- | --- |
+| Budget | Zero. No Modal, and no service that can charge a card |
+| Rendering | `notebook` is the default backend: a private Kaggle notebook, batches, run by hand. Colab free is the backup |
+| Kaggle account | The owner's account only. No public endpoint, tunnel or keep-alive tricks |
+| Guard | GPU minutes instead of money: estimate, weekly hours left, no duplicate jobs |
+| Local GPU | Assume there is none. The laptop is an M2 with 8 GB and runs no image or video models |
+| Rendering interface | Not built until one model passes Phase 1 |
+| Backup model | Wan 2.1 VACE 1.3B, only if LTX does not fit, takes over 30 minutes a shot, or looks poor |
+| Course plan PDF | Removed from the repo. Git history is not rewritten |
+| Shot length | `edit_frames` and `render_frames` are stored separately. Extra frames are trimmed |
+| Python environment | On the internal disk. The exFAT SSD breaks Python packages |
+
+## Open
+
+| Topic | State |
+| --- | --- |
+| Supervisor approval of the new direction and the LTX licence | Not approved yet. Page: `supervisor-approval.md` |
+| Progress presentation date | Not confirmed. Working date: week of 4 January 2027 |
+| Roles A to D | Not decided |
+| Kaggle as the app's regular renderer | Not cleared. See below |
+
+## Checked facts, 29 December 2026
+
+**Kaggle**
+
+- Notebook limits: 12 hours per session, 20 GB saved in `/kaggle/working`. Source: https://www.kaggle.com/docs/notebooks
+- The account's own quota page shows 30 GPU hours a week.
+- T4 x2 is two separate 16 GB cards, not one of 32 GB.
+- A staff post, reported as 9 December 2026, lists "general service hosting, LLM endpoints, compute farming, image generation services" as unsuitable: https://www.kaggle.com/discussions/product-feedback/766456. **Read only through search results and a [third-party guide](https://dev.to/furkangozukara/free-gpu-for-comfyui-on-kaggle-2026-rules-setup-speeds-3jk4).** The terms and acceptable use pages could not be read by a script. A person must read them.
+
+**LTX-2.5**
+
+- Official minimum is 32 GB of VRAM and 32 GB of RAM. A Kaggle T4 has 16 GB and 29 GB. No source was found that tests the Layout to Render LoRA on 16 GB.
+- `Lightricks/LTX-2.5` and the LoRA are gated: each needs its terms accepted.
+- Licence: LTX-2.x Community License. Free under $10M yearly revenue. No claim on results. Results must be labelled as machine generated. Watermarks and safety features must not be removed. No product that directly competes with Lightricks without a separate licence.
+
+**Software**
+
+- LTXVideo's "Load Conditioning" node drops the `unprocessed_ltxav_embeds` flag, which the LTX text encoder sets. We use our own small save and load nodes.
+- ComfyUI-GGUF does not list the Gemma 4 text encoder, so the official int8 encoder is used with it.
+- ComfyUI v0.50.0 uses float32 for LTX and Qwen on a T4, because the T4 has no real bf16 support.
+
+Exact model and code versions are in `code/scripts/spikes/phase1/kaggle/phase1.py`.
+
+## Phase 1 result
+
+Not run yet.

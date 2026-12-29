@@ -1,0 +1,21 @@
+{
+  "portrait_prompt": "Realistic colour photograph, head and shoulders, of a 25 year old Bangladeshi woman facing the camera with a calm, neutral expression and closed lips. Warm brown skin with visible pores and slight unevenness, dark brown eyes, natural eyebrows, black hair pulled back into a low bun with a clean hairline. She wears a plain dark green long-sleeved top with a high collar. No jewellery. Plain light grey wall, soft daylight from a window, 50mm lens, sharp focus on the eyes.",
+  "portrait_seeds": [101, 102, 103, 104],
+  "still_seeds": [201, 202],
+  "video_seed": 301,
+  "video_negative": "blurry, low quality, distorted",
+  "shots": {
+    "sh1_wide": {
+      "still_prompt": "Turn the grey 3D layout in Picture 1 into a realistic film still. Keep the camera angle, framing, furniture and both people's positions and poses exactly as in Picture 1. The woman on the left is the woman in Picture 2: same face, same low bun, same dark green high-collar top, with black trousers. The man on the right is her father, a Bangladeshi man of about 60 with short grey hair, in a brown knitted sweater and dark trousers. They sit at a wooden kitchen table with two white mugs in a small lived-in kitchen with painted cabinets, a window and a tiled floor. Soft evening daylight from the window. Natural skin, real fabric, 35mm film look.",
+      "video_prompt": "A realistic film scene in a small lived-in kitchen in soft evening daylight. A 25 year old Bangladeshi woman with a low black bun and a dark green high-collar top sits on the left of a wooden table. Her father, about 60, with short grey hair and a brown knitted sweater, sits across from her on the right. Two white mugs stand between them. She raises her head and looks at him. They are quiet and nearly still. The camera moves slowly towards the table. Natural skin and fabric, 35mm film look."
+    },
+    "sh2_close": {
+      "still_prompt": "Turn the grey 3D layout in Picture 1 into a realistic film still. Keep the camera angle, framing, head position and direction of her eyes exactly as in Picture 1. The woman is the woman in Picture 2: same face, same low bun, same dark green high-collar top. She sits in a small lived-in kitchen with a shelf on the painted wall behind her. She looks worried. Soft evening daylight from a window on the right. Natural skin with visible pores, shallow depth of field, 35mm film look.",
+      "video_prompt": "A realistic close-up in a small lived-in kitchen in soft evening daylight. A 25 year old Bangladeshi woman with a low black bun and a dark green high-collar top sits still and looks worried. She looks down, then raises her eyes again. Her lips stay closed. The camera does not move. Natural skin with visible pores, shallow depth of field, 35mm film look."
+    },
+    "sh3_speaking": {
+      "still_prompt": "Turn the grey 3D layout in Picture 1 into a realistic film still. Keep the camera angle, framing, head position and direction of her eyes exactly as in Picture 1. The woman is the woman in Picture 2: same face, same low bun, same dark green high-collar top. She sits in a small lived-in kitchen with a shelf on the painted wall behind her. Her lips are closed and she is about to speak. Soft evening daylight from a window on the right. Natural skin with visible pores, shallow depth of field, 35mm film look.",
+      "video_prompt": "A realistic close-up in a small lived-in kitchen in soft evening daylight. A 25 year old Bangladeshi woman with a low black bun and a dark green high-collar top speaks quietly to someone across the table: \"I got the visa, Dad. I leave in March.\" Her mouth forms each word clearly, with a short pause between the two sentences. The camera moves slowly closer. Natural skin with visible pores, shallow depth of field, 35mm film look."
+    }
+  }
+}
