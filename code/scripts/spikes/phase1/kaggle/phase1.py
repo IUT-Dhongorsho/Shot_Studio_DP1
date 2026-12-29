@@ -154,9 +154,12 @@ def download(stage: str) -> None:
 class Server:
     """ComfyUI on this machine only."""
 
-    def __init__(self) -> None:
+    def __init__(self, reserve_gb: float = 0) -> None:
+        """reserve_gb keeps GPU memory free for the work. That much more of the model waits in RAM."""
         self.log = (WORK / "comfyui.log").open("a")
         flags = [] if gpu_names() else ["--cpu"]
+        if reserve_gb:
+            flags += ["--reserve-vram", str(reserve_gb)]
         self.process = subprocess.Popen(
             [sys.executable, "main.py", "--listen", "127.0.0.1", "--port", str(PORT)]
             + ["--disable-auto-launch", "--disable-partner-nodes", *flags],
@@ -320,7 +323,10 @@ class Session:
         while True:
             time.sleep(3)
             if server.process.poll() is not None:
-                return "crashed", "ComfyUI stopped, most likely out of RAM.\n" + log_tail(), []
+                tail = log_tail(200)
+                if "out of memory" in tail:
+                    return "out of memory", "ComfyUI stopped: out of GPU memory.\n" + tail, []
+                return "crashed", "ComfyUI stopped. See comfyui.log.\n" + tail, []
             if time.time() - start > self.job_minutes * 60:
                 server.stop()  # the caller must start a new one
                 return "too slow", f"Passed the {self.job_minutes:.0f} minute limit.", []

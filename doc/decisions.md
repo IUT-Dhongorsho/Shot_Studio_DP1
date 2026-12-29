@@ -13,6 +13,8 @@
 | Backup model | Wan 2.1 VACE 1.3B, only if LTX does not fit, takes over 30 minutes a shot, or looks poor |
 | Reference picture | The owner's AI-made picture of the daughter, front close-up only. The grey hair and prompts were changed to match |
 | Kaggle runs | Portrait and stills start from the official CLI. The render notebook starts from the Kaggle page, because CLI versions could not read `HF_TOKEN` |
+| LTX-2.5 run 1, 30 December | Failed. Out of GPU memory at step 1 of the wide shot, 768x448, T4. ComfyUI kept 13.5 GB of the model on the GPU and left no room for the work. RAM peaked at 7.9 of 30 GB. About 25 GPU minutes used |
+| LTX-2.5 run 2 | The owner chose to stay with LTX. One change: 6 GB of GPU memory is kept free, so more of the model waits in RAM |
 | Course plan PDF | Removed from the repo. Git history is not rewritten |
 | Shot length | `edit_frames` and `render_frames` are stored separately. Extra frames are trimmed |
 | Python environment | On the internal disk. The exFAT SSD breaks Python packages |
