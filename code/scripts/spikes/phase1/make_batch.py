@@ -21,6 +21,8 @@ def main() -> None:
             for name in ("grey.mp4", "first.png"):
                 path = f"grey/{shot['id']}/{width}x{height}/{name}"
                 files[path] = DATA / path
+    # The picture the user chose for the daughter. Notebook 2 uses it when PORTRAIT is 0.
+    files["reference.png"] = DATA / "reference/reference.png"
     batch["sha256"] = {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in files.items()}
     target = DATA / "phase1_batch.zip"
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as out:

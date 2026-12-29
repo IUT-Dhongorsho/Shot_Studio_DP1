@@ -158,6 +158,32 @@ def sphere(centre: Array, radii: Array, rings: int = 14, sides: int = 24) -> tup
     return unit.reshape(-1, 3) * radii + centre, triangles(quads)
 
 
+def loose_hair(eye: Array, back: float) -> tuple[Array, Array]:
+    """Long hair falling behind the shoulders: stacked ovals, closed at the bottom."""
+    drop = np.array([0.03, -0.02, -0.07, -0.12, -0.18, -0.24, -0.30, -0.35, -0.37])
+    width = np.array([0.070, 0.077, 0.077, 0.074, 0.076, 0.078, 0.074, 0.058, 0.030])
+    depth = np.array([0.045, 0.046, 0.042, 0.036, 0.032, 0.030, 0.028, 0.024, 0.012])
+    behind = np.array([0.035, 0.032, 0.026, 0.020, 0.012, 0.006, 0.004, 0.004, 0.006])
+    sides = 28
+    turn = np.linspace(0, 2 * np.pi, sides, endpoint=False)[None]
+    points = np.stack(
+        [
+            width[:, None] * np.cos(turn),
+            np.repeat((eye[1] + drop)[:, None], sides, 1),
+            (back + behind)[:, None] + depth[:, None] * np.sin(turn),
+        ],
+        -1,
+    )
+    quads = [
+        [r * sides + i, r * sides + (i + 1) % sides, (r + 1) * sides + (i + 1) % sides, (r + 1) * sides + i]
+        for r in range(len(drop) - 1)
+        for i in range(sides)
+    ]
+    last = (len(drop) - 1) * sides
+    end = [[last, last + i, last + i + 1] for i in range(1, sides - 1)]
+    return points.reshape(-1, 3), np.concatenate([triangles(quads), np.array(end)])
+
+
 def ease(frame: float, start: float, end: float) -> float:
     t = float(np.clip((frame - start) / (end - start), 0, 1))
     return t * t * (3 - 2 * t)
@@ -232,6 +258,10 @@ class Actor:
         inside[inside] = covered(skin[inside], skin[body])
         shown_body = body[shown[body].all(axis=1)]
         in_mouth = inside[shown_body].sum(axis=1) >= 2
+        if hair == "long":
+            back_z = self.rest[np.unique(scalp_tris), 2].min()
+            fall, fall_tris = loose_hair(self.eye, back_z)
+            hair_tris = np.concatenate([hair_tris, fall_tris + self._add(fall)])
         return {
             "skin": shown_body[~in_mouth],
             "mouth": shown_body[in_mouth],
@@ -245,24 +275,27 @@ class Actor:
         """The scalp, lifted a little. Its edge sinks into the skin, which gives a clean hairline."""
         self.eye = (self.head["eye.L"] + self.head["eye.R"]) / 2
         y, z = self.rest[:, 1] - self.eye[1], self.rest[:, 2] - self.eye[2]
-        front = 0.062 if hair == "bun" else 0.085
-        nape = -0.06 if hair == "bun" else -0.03
+        front = 0.085 if hair == "short" else 0.062
+        nape = -0.03 if hair == "short" else -0.06
         line = np.interp(z, [-0.12, -0.085, -0.05, 0.0, 0.03], [nape, 0.012, 0.03, front, front])
         above = y - line
         tris = body[(above[body] > 0).any(axis=1)]
         used = np.unique(tris)
-        depth = 0.016 if hair == "bun" else 0.007
+        depth = 0.007 if hair == "short" else 0.016
         lift = np.interp(above[used], [-0.02, 0, 0.03], [-0.006, 0.0005, depth])
         return tris, self.rest[used] + normals(self.rest, body)[used] * lift[:, None]
 
     def _add(self, points: Array, follow: Array | None = None) -> int:
-        """Add points. Each follows one body point, or the head bone."""
+        """Add points. Each follows one body point, or the head and back."""
         first = len(self.rest)
         self.rest = np.concatenate([self.rest, points])
         new = np.arange(first, first + len(points))
         for b, (index, weight) in self.weights.items():
             if follow is None:
-                extra, w = (new, np.ones(len(new))) if b == "head" else (new[:0], np.zeros(0))
+                # Long hair follows the head at the top and lies on the back lower down.
+                on_head = np.clip((points[:, 1] - self.head["neck01"][1]) / 0.10, 0, 1)
+                part = {"head": on_head, "spine01": 1 - on_head}
+                extra, w = (new, part[b]) if b in part else (new[:0], np.zeros(0))
             else:
                 at = np.searchsorted(follow, index)
                 at = np.minimum(at, len(follow) - 1)
@@ -397,7 +430,7 @@ def father(actor: Actor, f: int) -> tuple[dict[str, float], dict[str, Array]]:
 
 CAST = {
     # name: body target, height, hair, seat position, yaw, acting
-    "daughter": ("female-young", 1.64, "bun", [0.0, 0.0, 0.72], 180, daughter),
+    "daughter": ("female-young", 1.64, "long", [0.0, 0.0, 0.72], 180, daughter),
     "father": ("male-old", 1.74, "short", [0.0, 0.0, -0.72], 0, father),
 }
 SEAT_HEIGHT = 0.47

@@ -8,6 +8,7 @@ Checked on 29 December 2026.
 | --- | --- | --- | --- |
 | Human body mesh, body shapes, expressions, skeleton weights | [MakeHuman](https://github.com/makehumancommunity/makehuman), commit `a8bc2d54ff0a` | CC0 1.0. The program's own code is AGPL and is not used | Phase 1 grey clips |
 | Kitchen, props, hair, clothes shape | Made in our own code | Ours | Phase 1 grey clips |
+| Reference picture of the daughter | Supplied by the project owner, 29 December 2026. Stated to be AI-made and allowed for this use. **Source app and its terms: to be filled in** | To be confirmed | Phase 1 stills. Not in the repo |
 
 The meshes are downloaded by a script and are not in the repo.
 

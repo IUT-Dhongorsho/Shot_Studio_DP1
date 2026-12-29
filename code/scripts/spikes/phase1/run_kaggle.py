@@ -3,7 +3,7 @@
 python3 run_kaggle.py batch                         upload the batch (again)
 python3 run_kaggle.py portrait                      dry run, no GPU
 python3 run_kaggle.py portrait --gpu
-python3 run_kaggle.py stills --gpu --set PORTRAIT=2
+python3 run_kaggle.py stills --gpu --set PORTRAIT=0
 """
 
 import argparse
@@ -19,7 +19,7 @@ DATA = HERE.parents[2] / "data/phase1"
 # notebook file, earlier notebook whose output it reads, time limit in minutes
 NOTEBOOKS = {
     "portrait": ("1_portrait.ipynb", None, 70),
-    "stills": ("2_stills.ipynb", "portrait", 160),
+    "stills": ("2_stills.ipynb", None, 160),
     "render": ("3_render.ipynb", "stills", 310),
 }
 

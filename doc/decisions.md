@@ -11,6 +11,8 @@
 | Local GPU | Assume there is none. The laptop is an M2 with 8 GB and runs no image or video models |
 | Rendering interface | Not built until one model passes Phase 1 |
 | Backup model | Wan 2.1 VACE 1.3B, only if LTX does not fit, takes over 30 minutes a shot, or looks poor |
+| Reference picture | The owner's AI-made picture of the daughter, front close-up only. The grey hair and prompts were changed to match |
+| Kaggle runs | Portrait and stills start from the official CLI. The render notebook starts from the Kaggle page, because CLI versions could not read `HF_TOKEN` |
 | Course plan PDF | Removed from the repo. Git history is not rewritten |
 | Shot length | `edit_frames` and `render_frames` are stored separately. Extra frames are trimmed |
 | Python environment | On the internal disk. The exFAT SSD breaks Python packages |
