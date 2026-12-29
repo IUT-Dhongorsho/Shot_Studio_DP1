@@ -80,7 +80,7 @@ def run(user: str, name: str, gpu: bool, settings: list[str]) -> None:
         "enable_gpu": gpu,
         "enable_internet": True,
         "dataset_sources": [f"{user}/phase1-batch"],
-        "kernel_sources": [f"{user}/phase1-{earlier}"] if gpu and earlier else [],
+        "kernel_sources": [f"{user}/phase1-{earlier}"] if earlier else [],
     }
     (path / "kernel-metadata.json").write_text(json.dumps(meta))
     command = ["kernels", "push", "-p", str(path), "-t", str((minutes if gpu else 30) * 60)]
