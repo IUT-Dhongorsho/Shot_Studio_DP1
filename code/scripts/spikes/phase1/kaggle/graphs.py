@@ -129,7 +129,8 @@ def render(prompt_name: str, seed: int, grey: str, look: str, height: int) -> Gr
         **sample(2, "0.909375, 0.725, 0.421875, 0.0"),
         "frames": node(
             "VAEDecodeTiled", samples=["crop2", 2], vae=["vae", 0],
-            tile_size=512, overlap=64, temporal_size=128, temporal_overlap=32,
+            # 512 ran out of memory on a T4. All frames stay together, so there are no joins in time.
+            tile_size=256, overlap=64, temporal_size=128, temporal_overlap=32,
         ),
         "video": node("CreateVideo", images=["frames", 0], fps=["parts", 2]),
         "save": node("SaveVideo", video=["video", 0], filename_prefix="render", format="auto", codec="auto"),

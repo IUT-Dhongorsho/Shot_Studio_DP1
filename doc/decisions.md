@@ -15,6 +15,8 @@
 | Kaggle runs | Portrait and stills start from the official CLI. The render notebook starts from the Kaggle page, because CLI versions could not read `HF_TOKEN` |
 | LTX-2.5 run 1, 30 December | Failed. Out of GPU memory at step 1 of the wide shot, 768x448, T4. ComfyUI kept 13.5 GB of the model on the GPU and left no room for the work. RAM peaked at 7.9 of 30 GB. About 25 GPU minutes used |
 | LTX-2.5 run 2 | The owner chose to stay with LTX. One change: 6 GB of GPU memory is kept free, so more of the model waits in RAM |
+| LTX-2.5 run 2, 30 December | The wide shot at 768x448 finished both video stages (3.7 and 6.3 minutes), then ran out of GPU memory while decoding the frames. 12.8 minutes, RAM peak 22.3 GB, 20 GPU minutes in all. No video saved |
+| LTX-2.5 run 3 | One change: frames are decoded in 256-pixel tiles instead of 512 |
 | Course plan PDF | Removed from the repo. Git history is not rewritten |
 | Shot length | `edit_frames` and `render_frames` are stored separately. Extra frames are trimmed |
 | Python environment | On the internal disk. The exFAT SSD breaks Python packages |
