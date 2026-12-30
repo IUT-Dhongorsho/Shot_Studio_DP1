@@ -17,6 +17,8 @@
 | LTX-2.5 run 2 | The owner chose to stay with LTX. One change: 6 GB of GPU memory is kept free, so more of the model waits in RAM |
 | LTX-2.5 run 2, 30 December | The wide shot at 768x448 finished both video stages (3.7 and 6.3 minutes), then ran out of GPU memory while decoding the frames. 12.8 minutes, RAM peak 22.3 GB, 20 GPU minutes in all. No video saved |
 | LTX-2.5 run 3 | One change: frames are decoded in 256-pixel tiles instead of 512 |
+| LTX-2.5 run 3, 30 December | All three shots finished at 768x448, 121 frames: wide 14.9, close 13.8, speaking 13.7 minutes. GPU peak 11.5 GB, RAM peak 25.0 GB. The wide shot at 1280x704 ran out of GPU memory in video stage 2 after 20.2 minutes, so the run stopped. 1.16 GPU hours in all |
+| Phase 1 gate | Open. Waiting for blind scores from at least two people |
 | Course plan PDF | Removed from the repo. Git history is not rewritten |
 | Shot length | `edit_frames` and `render_frames` are stored separately. Extra frames are trimmed |
 | Python environment | On the internal disk. The exFAT SSD breaks Python packages |
