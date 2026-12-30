@@ -3,7 +3,6 @@
 python lip_test.py <voice.wav> <name>      needs Rhubarb 1.14.0, bun, Chrome and ffmpeg
 """
 
-import json
 import os
 import subprocess
 import sys
@@ -12,50 +11,24 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PHASE1 = HERE.parents[1] / "phase1"
 DATA = HERE.parents[3] / "data/phase2/lips"
-RHUBARB = Path.home() / ".local/opt/rhubarb/Rhubarb-Lip-Sync-1.14.0-macOS/rhubarb"
 TEXT = "I got the visa, Dad. I leave in March."
 VOICE_START = 10  # the voice starts at this frame of the shot
 
-sys.path.insert(0, str(PHASE1 / "grey"))
+sys.path[:0] = [str(PHASE1 / "grey"), str(HERE.parent)]
 import build_scene as grey  # noqa: E402
 
-# Rhubarb's mouth shapes, https://github.com/DanielSWolf/rhubarb-lip-sync#mouth-shapes
-SHAPES = {
-    "X": {},
-    "A": {"mouth-compression": 0.8},
-    "B": {"mouth-open": 0.1, "mouth-part-later": 0.5, "mouth-retraction": 0.4},
-    "C": {"mouth-open": 0.2, "mouth-part-later": 0.3, "mouth-retraction": 0.2},
-    "D": {"mouth-open": 0.34, "mouth-part-later": 0.15},
-    "E": {"mouth-open": 0.2, "mouth-pursing": 0.35},
-    "F": {"mouth-open": 0.12, "mouth-pursing": 0.65, "mouth-protusion": 0.4},
-    "G": {"mouth-compression": 0.45, "mouth-open": 0.07},
-}
-
-
-def keys(cues: list[dict]) -> list[tuple[float, str]]:
-    """Hold each shape, and move between shapes in about three frames."""
-    found = []
-    for cue in cues:
-        start, end = (VOICE_START + cue[edge] * grey.FPS for edge in ("start", "end"))
-        if end - start > 4:
-            found += [(start + 1.5, cue["value"]), (end - 1.5, cue["value"])]
-        else:
-            found.append(((start + end) / 2, cue["value"]))
-    return found
+import lips  # noqa: E402
 
 
 def main() -> None:
     voice, name = Path(sys.argv[1]).resolve(), sys.argv[2]
     work = DATA / name
     work.mkdir(parents=True, exist_ok=True)
-    (work / "line.txt").write_text(TEXT)
-    command = [RHUBARB, "-q", "-f", "json", "--extendedShapes", "GX", "-d", work / "line.txt"]
-    subprocess.run([*command, "-o", work / "cues.json", voice], check=True)
-    cues = json.loads((work / "cues.json").read_text())["mouthCues"]
+    cues = lips.listen(voice, TEXT, work / "cues.json")
     if VOICE_START + cues[-1]["end"] * grey.FPS > grey.SHOT_FRAMES:
         raise SystemExit("The voice is longer than the shot.")
-    grey.MOUTH = SHAPES
-    grey.LINE = keys(cues)
+    grey.MOUTH = lips.SHAPES
+    grey.LINE = lips.keys(cues, VOICE_START)
     grey.ACCENTS = [VOICE_START + c["start"] * grey.FPS for c in cues if c["value"] == "D"]
     grey.OUT = work / "scene"
     grey.main()

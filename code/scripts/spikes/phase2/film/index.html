@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width" />
+<title>The Visa, grey film</title>
+<link rel="stylesheet" href="./page.css" />
+<main>
+  <header>
+    <h1 id="title">Loading</h1>
+    <div class="group" role="group" aria-label="Camera">
+      <button id="film" aria-pressed="true">Film cameras</button>
+      <button id="free" aria-pressed="false">Move freely</button>
+    </div>
+  </header>
+  <div id="picture"></div>
+  <div class="controls">
+    <button id="play" disabled>Play</button>
+    <div id="track">
+      <div id="shots"></div>
+      <input id="seek" type="range" min="0" value="0" aria-label="Position in the film" />
+    </div>
+    <output id="time">0.0 s</output>
+  </div>
+  <ol id="script"></ol>
+  <p id="problem" role="alert" hidden></p>
+</main>
+<script type="module" src="./page.ts"></script>
+</html>

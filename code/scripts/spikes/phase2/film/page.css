@@ -1,0 +1,24 @@
+/* Colours from DESIGN.md, section 3.1. */
+body { margin: 0; background: #f3f4f4; color: #17191a; font: 15px/1.4 Geist, system-ui, sans-serif }
+main { max-width: min(1000px, calc((100vh - 290px) * 12 / 7)); min-width: 480px; margin: 0 auto; padding: 24px }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px }
+h1 { margin: 0; font-size: 24px; font-weight: 500 }
+button { font: inherit; border: 0; border-radius: 8px; padding: 8px 16px; background: none; color: inherit; cursor: pointer }
+button:focus-visible, input:focus-visible, #script button:focus-visible { outline: 2px solid #17191a; outline-offset: 2px }
+.group { display: flex; padding: 3px; border-radius: 10px; background: #e3e5e5 }
+.group [aria-pressed='true'] { background: #fff }
+#picture canvas { display: block; width: 100% !important; height: auto !important; border-radius: 12px }
+.controls { display: grid; grid-template-columns: 88px 1fr 88px; gap: 16px; align-items: center; margin: 16px 0 }
+#play { background: #17191a; color: #fff }
+#play:disabled { opacity: 0.4; cursor: default }
+#shots { display: flex; gap: 2px; margin-bottom: 4px }
+#shots button { background: #d5d8d9; border-radius: 6px; padding: 4px 10px; text-align: left; font-size: 13px; overflow: hidden; white-space: nowrap }
+#shots button::first-letter, #script b { text-transform: capitalize }
+#shots .now { background: #17191a; color: #fff }
+#seek { display: block; width: 100%; margin: 0; accent-color: #17191a }
+#time { text-align: right; font-variant-numeric: tabular-nums; color: #55595b }
+#script { list-style: none; margin: 0; padding: 0 }
+#script button { width: 100%; text-align: left; display: grid; grid-template-columns: 88px 1fr; gap: 16px; padding: 6px 12px; color: #55595b }
+#script b { font-weight: 500 }
+#script .now { background: #fff; color: #17191a }
+#problem { color: #a3211a }

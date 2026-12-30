@@ -1,6 +1,6 @@
 """Voice test: can Qwen3-TTS make a unique voice, keep it the same, and still show emotion?
 
-Runs on Kaggle (see run_kaggle.py), with or without a GPU. With FULL = False it makes a few real clips to prove
+Runs on Kaggle (see run_kaggle.py) without a GPU. With FULL = False it makes a few real clips to prove
 that every step works. Each clip is saved when it is finished, so a stopped run keeps its work.
 
 1. VoiceDesign makes a main clip and three emotion clips for each voice, from a description.

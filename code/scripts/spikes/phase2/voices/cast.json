@@ -1,0 +1,56 @@
+{
+  "daughter": {
+    "version": 1,
+    "voice": "daughter_1",
+    "description": "A woman in her late twenties. Soft, slightly husky, warm voice with a medium-low pitch.",
+    "main": {
+      "file": "daughter_1__main.wav",
+      "text": "I went to the market this morning, before it got busy. I bought some bread, and a few oranges. Then I walked home the long way, past the river.",
+      "sha256": "c71a84ed86dbf2ab516eafce8714170356aa242ee0a8df1ea213c8cc82b02936"
+    },
+    "emotions": {
+      "nervous": {
+        "file": "daughter_1__clip_nervous.wav",
+        "text": "There is something I have to tell you. I, um, I wanted to wait for the right moment. Please don't be upset.",
+        "sha256": "7c6f12184f777a44f162f66e670519f18a1d53230a992a30596f32b428ed5989"
+      },
+      "sad": {
+        "file": "daughter_1__clip_sad.wav",
+        "text": "The house is going to be so quiet. I keep thinking about all the things we never said.",
+        "sha256": "cb4eea12da51b45e63c831ed47513eba8f57887551829579dd32a9792d2ef4f1"
+      },
+      "angry": {
+        "file": "daughter_1__clip_angry.wav",
+        "text": "You knew about this for weeks, and you said nothing. How could you keep that from me?",
+        "sha256": "8b0fcf5cffe7c4846ae20b483c177b77708ffe1bca82f48c3c694276f17c2703"
+      }
+    }
+  },
+  "father": {
+    "version": 1,
+    "voice": "father_1",
+    "description": "A man in his sixties. Deep, rough, tired voice. He speaks slowly.",
+    "main": {
+      "file": "father_1__main.wav",
+      "text": "I went to the market this morning, before it got busy. I bought some bread, and a few oranges. Then I walked home the long way, past the river.",
+      "sha256": "31bc87e9d8b1dae0fd572975514b62367f99c76f1ae0b1eb1b4b99792361ec27"
+    },
+    "emotions": {
+      "nervous": {
+        "file": "father_1__clip_nervous.wav",
+        "text": "There is something I have to tell you. I, um, I wanted to wait for the right moment. Please don't be upset.",
+        "sha256": "d50ac302e05c25965902fc327d3484455f20cda1a81d3de15438d8eaa30689ce"
+      },
+      "sad": {
+        "file": "father_1__clip_sad.wav",
+        "text": "The house is going to be so quiet. I keep thinking about all the things we never said.",
+        "sha256": "9a3307661b5636d2dc34dec33f29d161095c767a3e8a6b8ad631a6a5a54f5cbf"
+      },
+      "angry": {
+        "file": "father_1__clip_angry.wav",
+        "text": "You knew about this for weeks, and you said nothing. How could you keep that from me?",
+        "sha256": "60a8193c61084604ff44bc5a3af05cb8f0d6008e147243dcdbd7dae1fba2192d"
+      }
+    }
+  }
+}

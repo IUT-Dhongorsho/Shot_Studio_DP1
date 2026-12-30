@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "title": "The Visa",
+  "fps": 24,
+  "frame_size": [
+    1280,
+    704
+  ],
+  "style": {
+    "prompt": "warm realistic drama, evening, soft window light",
+    "grade": "neutral"
+  },
+  "cast": {
+    "daughter": {
+      "character_id": "chr_01",
+      "character_version": 1
+    },
+    "father": {
+      "character_id": "chr_02",
+      "character_version": 1
+    }
+  },
+  "sets": {
+    "kitchen": {
+      "look_prompt": "small lived-in kitchen, worn wood, evening",
+      "props": [
+        {
+          "id": "table",
+          "asset_id": "ast_table_01",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "marks": {
+        "seat_s": {
+          "position": [
+            0,
+            0,
+            0.8
+          ],
+          "yaw_deg": 180,
+          "posture": "sit"
+        },
+        "seat_n": {
+          "position": [
+            0,
+            0,
+            -0.8
+          ],
+          "yaw_deg": 0,
+          "posture": "sit"
+        }
+      },
+      "lights": [
+        {
+          "id": "window",
+          "type": "area",
+          "position": [
+            2,
+            2,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc1",
+      "set": "kitchen",
+      "lighting": {
+        "time": "evening",
+        "main_light": "right",
+        "brightness": 1.0
+      },
+      "start_state": {
+        "daughter": {
+          "mark": "seat_s"
+        },
+        "father": {
+          "mark": "seat_n"
+        }
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "action",
+          "who": "daughter",
+          "action": "idle_sit",
+          "duration": 72,
+          "look_at": "father"
+        },
+        {
+          "id": "b2",
+          "type": "line",
+          "who": "daughter",
+          "text": "I got the visa, Dad. I leave in March.",
+          "delivery": {
+            "emotion": "nervous",
+            "intensity": 0.4
+          },
+          "gap_before": 12,
+          "look_at": "father",
+          "action": "talk_small",
+          "voice_artifact_id": "b2_daughter_take1"
+        },
+        {
+          "id": "b3",
+          "type": "action",
+          "who": "father",
+          "action": "look_down",
+          "gap_before": 6,
+          "duration": 30,
+          "look_at": "daughter"
+        },
+        {
+          "id": "b4",
+          "type": "line",
+          "who": "father",
+          "text": "March. That is soon.",
+          "gap_before": 8,
+          "look_at": "daughter",
+          "action": "talk_small",
+          "delivery": {
+            "emotion": "sad",
+            "intensity": 0.5
+          },
+          "voice_artifact_id": "b4_father_take1"
+        },
+        {
+          "id": "b5",
+          "type": "line",
+          "who": "father",
+          "text": "I'm happy for you.",
+          "delivery": {
+            "emotion": "sad",
+            "intensity": 0.5
+          },
+          "gap_before": 14,
+          "look_at": "daughter",
+          "action": "talk_small",
+          "voice_artifact_id": "b5_father_take1"
+        },
+        {
+          "id": "b6",
+          "type": "action",
+          "who": "father",
+          "action": "idle_sit",
+          "duration": 10,
+          "look_at": "daughter"
+        }
+      ],
+      "shots": [
+        {
+          "id": "sh1",
+          "from": {
+            "beat": "b1",
+            "edge": "start"
+          },
+          "to": {
+            "beat": "b1",
+            "edge": "end"
+          },
+          "camera": {
+            "preset": "wide",
+            "move": "push_in",
+            "move_amount": 0.15
+          },
+          "seed": 1001
+        },
+        {
+          "id": "sh2",
+          "from": {
+            "beat": "b1",
+            "edge": "end"
+          },
+          "to": {
+            "beat": "b4",
+            "edge": "start",
+            "offset": -8
+          },
+          "camera": {
+            "preset": "close_up",
+            "subject": "daughter"
+          },
+          "seed": 1002
+        },
+        {
+          "id": "sh3",
+          "from": {
+            "beat": "b4",
+            "edge": "start",
+            "offset": -8
+          },
+          "to": {
+            "beat": "b6",
+            "edge": "end"
+          },
+          "camera": {
+            "preset": "reaction",
+            "subject": "father"
+          },
+          "seed": 1003
+        }
+      ]
+    }
+  ],
+  "timeline": {
+    "clips": [
+      {
+        "id": "c1",
+        "shot": "sh1"
+      },
+      {
+        "id": "c2",
+        "shot": "sh2"
+      },
+      {
+        "id": "c3",
+        "shot": "sh3"
+      }
+    ],
+    "fade_out": 12
+  },
+  "pins": [
+    "/scenes/sc1/shots/sh1/camera/preset"
+  ]
+}

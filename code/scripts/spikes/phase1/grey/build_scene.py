@@ -437,10 +437,10 @@ CAST = {
 SEAT_HEIGHT = 0.47
 
 
-def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
-    meta: dict = {"fps": FPS, "shotFrames": SHOT_FRAMES, "frames": FRAMES, "actors": {}}
-    for name, (body, height, hair, seat, yaw, act) in CAST.items():
+def bake(out: Path, cast: dict, frames: int, meta: dict) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    meta = {**meta, "fps": FPS, "frames": frames, "actors": {}}
+    for name, (body, height, hair, seat, yaw, act) in cast.items():
         actor = Actor(body, height, hair)
         place = rot("y", yaw)
         used = np.unique(np.concatenate([p.ravel() for p in actor.parts.values()]))
@@ -448,10 +448,10 @@ def main() -> None:
         lookup[used] = np.arange(len(used))
         hip_drop = actor.head["root"][1] - actor.rest[used, 1].min()
         root = np.array([0, SEAT_HEIGHT + 0.10 * height / 1.7, 0.0])
-        positions = np.zeros((FRAMES, len(used), 3), dtype=np.float32)
-        eyes = np.zeros((FRAMES, 2, 12), dtype=np.float32)
+        positions = np.zeros((frames, len(used), 3), dtype=np.float32)
+        eyes = np.zeros((frames, 2, 12), dtype=np.float32)
         heads = []
-        for f in range(FRAMES):
+        for f in range(frames):
             face, turns = act(actor, f)
             v = actor.pose(face, turns, root)
             positions[f] = v[used] @ place.T + seat
@@ -461,8 +461,8 @@ def main() -> None:
                 centre = v[ball].mean(axis=0) @ place.T + seat
                 eyes[f, i] = np.concatenate([centre, (place @ turn).ravel(order="F")])
             heads.append((v[ball].mean(axis=0) @ place.T + seat).tolist())
-        positions.tofile(OUT / f"{name}.positions.f32")
-        eyes.tofile(OUT / f"{name}.eyes.f32")
+        positions.tofile(out / f"{name}.positions.f32")
+        eyes.tofile(out / f"{name}.eyes.f32")
         ball = np.unique(np.ravel(FACES["helper-l-eye"]))
         meta["actors"][name] = {
             "vertices": len(used),
@@ -480,7 +480,11 @@ def main() -> None:
             "lowest",
             positions[0, :, 1].min().round(3),
         )
-    (OUT / "scene.json").write_text(json.dumps(meta))
+    (out / "scene.json").write_text(json.dumps(meta))
+
+
+def main() -> None:
+    bake(OUT, CAST, FRAMES, {"shotFrames": SHOT_FRAMES})
 
 
 if __name__ == "__main__":
