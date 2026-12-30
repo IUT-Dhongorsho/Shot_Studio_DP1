@@ -1,0 +1,20 @@
+{
+  "still_seeds": [401, 402],
+  "video_seed": 501,
+  "video_negative": "blurry, low quality, distorted",
+  "stills": {
+    "sh2": {
+      "person": "daughter.png",
+      "prompt": "Turn the grey 3D layout in Picture 1 into a realistic film still. Keep the camera angle, framing, head position and direction of her eyes exactly as in Picture 1. The woman is the woman in Picture 2: same face, same pale grey eyes, same clear skin, same long black hair parted in the middle. Her hair falls behind both shoulders, never in front. She wears a plain dark blue long-sleeved high-collar top. No coat, no earrings. Behind her is a plain warm beige kitchen wall with one wooden shelf holding a few simple pots, and a white fridge at the right edge, exactly where Picture 1 shows them. There is no window, no stove and no sink in the picture. Her lips are closed and she looks nervous. Soft warm evening light falls on her from the left of the picture. Natural skin with visible pores, shallow depth of field, 35mm film look."
+    },
+    "sh3": {
+      "person": "father.png",
+      "prompt": "Turn the grey 3D layout in Picture 1 into a realistic film still. Keep the camera angle, framing, head position and direction of his eyes exactly as in Picture 1. The man is the man in Picture 2, now seen from the front: a man of about 60 with light olive skin, a lined face, short grey hair and no beard, in the same brown ribbed sweater. Behind him is a plain warm beige kitchen wall with one framed picture and one wooden shelf, exactly where Picture 1 shows them. There is no window, no stove and no sink in the picture. His lips are closed and he looks down, sad and thoughtful. Soft warm evening light falls on him from the right of the picture. Natural skin with visible pores, shallow depth of field, 35mm film look."
+    }
+  },
+  "videos": {
+    "sh1": "A realistic film scene in a small lived-in kitchen in warm evening light. A woman of about 30 with light olive skin and long black hair falling behind her shoulders, in a plain dark blue high-collar top, sits on the left of a wooden table and looks down. Her father, about 60, with short grey hair and a brown ribbed sweater, sits across from her on the right and watches her. Two white mugs stand between them. They are quiet and nearly still. Their lips stay closed. The camera moves slowly towards the table. Natural skin and fabric, 35mm film look.",
+    "sh2": "A realistic close-up in a small lived-in kitchen in warm evening light. A woman of about 30 with light olive skin, pale grey eyes and long black hair falling behind her shoulders, in a plain dark blue high-collar top, raises her eyes and speaks nervously to someone across the table: \"I got the visa, Dad. I leave in March.\" Her mouth forms each word clearly, with a short pause between the two sentences. Then she closes her lips and waits for an answer. The camera moves slowly closer. Natural skin with visible pores, shallow depth of field, 35mm film look.",
+    "sh3": "A realistic close-up in a small lived-in kitchen in warm evening light. A man of about 60 with light olive skin, a lined face and short grey hair, in a brown ribbed sweater, looks down, then raises his eyes to someone across the table and speaks quietly: \"March. That is soon.\" He looks down for a moment, looks up again and says with a small sad smile: \"I'm happy for you.\" His mouth forms each word clearly. The camera moves slowly closer. Natural skin with visible pores, shallow depth of field, 35mm film look."
+  }
+}
