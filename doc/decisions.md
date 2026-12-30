@@ -57,4 +57,10 @@ Exact model and code versions are in `code/scripts/spikes/phase1/kaggle/phase1.p
 
 ## Phase 1 result
 
-Not run yet.
+Three LTX-2.5 shots finished at 768x448 on 30 December 2026. The details are in the decisions table. The user chose to continue to Phase 2 on the assumption that they look good. This is not a scored pass: blind scores from at least two people are still missing.
+
+## Phase 2 checks, 31 December 2026
+
+- **Voice model:** Qwen3-TTS 1.7B (VoiceDesign and Base, Apache 2.0) is preferred over Kokoro, because the user wants unique voices that show emotion. It runs on Kaggle without a GPU, at about 40 seconds for a short line. Not final until the full voice test is heard.
+- **One voice, many emotions:** Base has no emotion setting. We take the speaker identity from the calm main clip and the delivery from an emotion clip. First line tested, similarity to the main clip: 0.65, against 0.46 when only the emotion clip is copied.
+- **Lips:** Rhubarb Lip Sync 1.14.0 (MIT, 87 MB download) runs on the laptop through Rosetta, about 5 seconds a line. Tested on one real line: it found the pause to within 0.03 seconds and closed the lips for the M in "March".

@@ -140,14 +140,16 @@ async function main() {
   document.body.append(renderer.domElement)
 
   const frames = only ?? Array.from({ length: meta.shotFrames }, (_, i) => i)
-  for (const shot of config.shots) {
+  const shots = config.shots.filter((s) => !query.has('shot') || s.id === query.get('shot'))
+  const sizes = config.sizes.filter(([w]) => !query.has('width') || w === Number(query.get('width')))
+  for (const shot of shots) {
     for (const f of frames) {
       actors.forEach((show) => show(shot.startFrame + f))
       const t = f / (meta.shotFrames - 1)
       const e = t * t * (3 - 2 * t)
       const mix = (a: number[], b: number[]) =>
         new THREE.Vector3().fromArray(a).lerp(new THREE.Vector3().fromArray(b), e)
-      for (const [width, height] of config.sizes) {
+      for (const [width, height] of sizes) {
         renderer.setSize(width, height)
         const camera = new THREE.PerspectiveCamera(shot.verticalFov, width / height, 0.05, 30)
         camera.position.copy(mix(shot.from.position, shot.to.position))

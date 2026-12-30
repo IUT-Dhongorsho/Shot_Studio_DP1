@@ -49,6 +49,7 @@ LINE = [
     (112, "sh"),
     (117, "rest"),
 ]
+ACCENTS = [17, 44, 57, 89, 104]  # small nods on the stressed words
 MOUTH = {
     "rest": {},
     "ah": {"mouth-open": 0.3, "mouth-part-later": 0.15},
@@ -391,7 +392,7 @@ def daughter(actor: Actor, f: int) -> tuple[dict[str, float], dict[str, Array]]:
     speak = f - 2 * SHOT_FRAMES
     talk = ease(speak, 8, 20) * (1 - ease(speak, 116, 120))
     breath = np.sin(f / FPS * 2 * np.pi * 0.27)
-    accent = sum(np.exp(-(((speak - a) / 5) ** 2)) for a in (17, 44, 57, 89, 104)) if speak > 0 else 0
+    accent = sum(np.exp(-(((speak - a) / 5) ** 2)) for a in ACCENTS) if speak > 0 else 0
     nod = 20 - 17 * up + 0.5 * breath + 2.6 * accent
     turn = 3.0 * np.sin(f / 61) + 2.5 * talk * np.sin(speak / 23)
     tilt = 1.6 * np.sin(f / 83 + 1)
