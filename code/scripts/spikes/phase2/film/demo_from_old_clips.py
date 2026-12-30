@@ -3,7 +3,8 @@
 python demo_from_old_clips.py <label.png>      the label says that the film is AI generated
 
 Her old clip was made before the voices existed. So the clip plays 1.4 times faster, until both of her phrases
-start when her mouth moves. The voices are the ones of the grey film, unchanged. The father is heard off screen, because no old clip shows him speaking.
+start when her mouth moves. The voices are the ones of the grey film, unchanged. The father is heard off screen,
+because no old clip shows him speaking.
 """
 
 import subprocess
